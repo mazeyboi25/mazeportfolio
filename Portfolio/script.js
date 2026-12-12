@@ -12,7 +12,7 @@ function syncPortfolioStats() {
   const sources = {
     flagship: document.querySelectorAll('.project-list .project-card').length,
     small: document.querySelectorAll('.small-builds__grid .small-project').length,
-    certificates: document.querySelectorAll('#mzaCarousel .mzaCarousel-slide').length
+    certificates: document.querySelectorAll('#certificates [data-cert]').length
   };
 
   document.querySelectorAll('.stat__value[data-stat-source]').forEach((el) => {
@@ -111,7 +111,7 @@ function runIntroSequence() {
   gsap.set('.hero__meta, .eyebrow, .hero__dek, .hero__contact-strip', { opacity: 0, y: 20 });
   // MAZE / BUILDS begins concealed and is revealed by this same timeline.
   // Keeping the reveal inside GSAP removes the fragile CSS-class handoff.
-  gsap.set('.hero-line > span', { visibility: 'visible', opacity: 0, yPercent: 118, rotationX: 9, transformOrigin: '50% 100%', filter: 'blur(7px)' });
+  gsap.set('.hero-line > span', { visibility: 'visible', opacity: 0, yPercent: 118, rotationX: 9, transformOrigin: '50% 100%' });
   gsap.set('.hero__map-card', { opacity: 0, x: 28, scale: .975 });
   gsap.set('.hero__motion-field', { opacity: 0 });
   gsap.set('.hero__footer .kicker, .hero__statement p, .hero__footer .scroll-cue', { opacity: 0, y: 18 });
@@ -127,24 +127,38 @@ function runIntroSequence() {
     onComplete: () => window.clearTimeout(heroSafety)
   });
 
+  // The loader plays once per browser session; later page loads in the
+  // same session go straight to the hero.
+  let introSeen = false;
+  try {
+    introSeen = sessionStorage.getItem('maze_intro_seen') === '1';
+    sessionStorage.setItem('maze_intro_seen', '1');
+  } catch (error) { /* storage blocked: play the short loader */ }
+
+  if (!introSeen) {
+    tl
+      .from('.loader__top', { opacity: 0, y: -10, duration: .42 })
+      .from('.loader__word', { yPercent: 125, duration: .78, stagger: .10 }, '-=.14')
+      .to('.loader__bar span', { width: '100%', duration: 1.0, ease: 'power2.inOut' }, '-=.48')
+      .to(counter, {
+        value: 100,
+        duration: 1.0,
+        ease: 'power2.inOut',
+        onUpdate: () => {
+          if (loaderCounter) loaderCounter.textContent = String(Math.floor(counter.value)).padStart(3, '0');
+        }
+      }, '<')
+      .to('.loader__word', { yPercent: -125, duration: .58, stagger: .06, ease: 'power3.in' }, '+=.04')
+      .to('.loader__top, .loader__bar', { opacity: 0, duration: .30 }, '-=.34')
+      .to('.loader', { yPercent: -100, duration: .86, ease: 'power4.inOut' });
+  }
+
   tl
-    .from('.loader__top', { opacity: 0, y: -10, duration: .42 })
-    .from('.loader__word', { yPercent: 125, duration: .78, stagger: .10 }, '-=.14')
-    .to('.loader__bar span', { width: '100%', duration: 1.0, ease: 'power2.inOut' }, '-=.48')
-    .to(counter, {
-      value: 100,
-      duration: 1.0,
-      ease: 'power2.inOut',
-      onUpdate: () => {
-        if (loaderCounter) loaderCounter.textContent = String(Math.floor(counter.value)).padStart(3, '0');
-      }
-    }, '<')
-    .to('.loader__word', { yPercent: -125, duration: .58, stagger: .06, ease: 'power3.in' }, '+=.04')
-    .to('.loader__top, .loader__bar', { opacity: 0, duration: .30 }, '-=.34')
-    .to('.loader', { yPercent: -100, duration: .86, ease: 'power4.inOut' })
     .set('.loader', { display: 'none' })
     .add(() => {
       document.body.classList.remove('is-loading');
+      // The name starts revealing with the header instead of after it.
+      document.body.classList.add('hero-live');
       lenis?.start();
       if (hasGSAP) {
         requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -161,8 +175,7 @@ function runIntroSequence() {
     // Hand the title reveal to one native CSS sequence. This avoids competing
     // transforms between GSAP and the stylesheet while preserving the same
     // concealed-first MAZE / BUILDS entrance.
-    .add(() => document.body.classList.add('hero-live'), '-=.30')
-    .to({}, { duration: 1.22 })
+    .to({}, { duration: .5 })
     .to('.hero__motion-field', { opacity: .48, duration: .9, ease: 'power2.out' }, '-=.72')
     .to('.hero__dek', { opacity: 1, y: 0, duration: .68 }, '-=.56')
     .to('.hero__contact-strip', { opacity: 1, y: 0, duration: .70 }, '-=.50')
@@ -248,19 +261,6 @@ function initScrollSequences() {
     }
   );
 
-  const processPath = document.querySelector('.process-graphic path');
-  if (processPath) {
-    const length = processPath.getTotalLength();
-    gsap.set(processPath, { strokeDasharray: length, strokeDashoffset: length });
-    gsap.to(processPath, {
-      strokeDashoffset: 0, duration: 1.45, ease: 'power2.inOut',
-      scrollTrigger: { trigger: '.process-graphic', start: 'top 85%', once: true }
-    });
-    gsap.from('.process-graphic circle', {
-      scale: 0, transformOrigin: 'center', duration: .45, stagger: .18, ease: 'back.out(2)',
-      scrollTrigger: { trigger: '.process-graphic', start: 'top 82%', once: true }
-    });
-  }
 
   gsap.fromTo('.profile-signal',
     { x: 22, opacity: 0 },
@@ -297,15 +297,6 @@ function initScrollSequences() {
   });
 
   // Flagship and Small Builds use the dedicated cinematic work-motion system.
-
-  // Capability rows cascade as a group when the system comes into view.
-  gsap.fromTo('.capability-row',
-    { x: 36, opacity: 0 },
-    {
-      x: 0, opacity: 1, duration: .72, stagger: .09, ease: 'power3.out',
-      scrollTrigger: { trigger: '.capability-list', start: 'top 80%', once: true }
-    }
-  );
 
   // Principles: establish the hidden start state BEFORE ScrollTrigger can fire.
   // Using explicit set() + to() prevents the text from painting once in its
@@ -363,57 +354,6 @@ function initScrollSequences() {
       scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom bottom', scrub: 1.2 }
     }
   );
-}
-
-
-function initPrincipleKinetic() {
-  const grid = document.querySelector('.principle-kinetic__dots');
-  if (!grid) return;
-
-  const columns = Number(grid.dataset.columns || 9);
-  const rows = Number(grid.dataset.rows || 7);
-  if (!grid.children.length) {
-    for (let i = 0; i < columns * rows; i += 1) {
-      const dot = document.createElement('i');
-      dot.className = 'principle-kinetic__dot';
-      grid.appendChild(dot);
-    }
-  }
-
-  // Anime.js enhancement. The composition stays complete without the library;
-  // when it is available the dot field ripples from the center in a staggered loop.
-  if (reduceMotion || isMobileViewport || typeof window.anime !== 'function') return;
-
-  window.anime({
-    targets: '.principle-kinetic__dot',
-    scale: [0.55, 1.35],
-    opacity: [0.16, 0.86],
-    delay: window.anime.stagger(42, { grid: [columns, rows], from: 'center' }),
-    duration: 1120,
-    direction: 'alternate',
-    loop: true,
-    easing: 'easeInOutSine'
-  });
-
-  window.anime({
-    targets: '.principle-kinetic__core',
-    translateY: [-5, 6],
-    rotate: [-1.2, 1.2],
-    duration: 2600,
-    direction: 'alternate',
-    loop: true,
-    easing: 'easeInOutSine'
-  });
-
-  window.anime({
-    targets: '.principle-kinetic__chip',
-    translateY: (el, i) => i % 2 ? [0, -7] : [0, 6],
-    delay: window.anime.stagger(160),
-    duration: 2200,
-    direction: 'alternate',
-    loop: true,
-    easing: 'easeInOutQuad'
-  });
 }
 
 
@@ -1070,15 +1010,15 @@ function initCopyActions() {
       const original = state?.dataset.original || state?.textContent || 'COPY';
       if (state && !state.dataset.original) state.dataset.original = original;
 
-      if (state) state.textContent = ok ? 'COPIED' : 'SELECT';
+      if (state && ok) state.textContent = 'COPIED';
       button.classList.toggle('is-copied', ok);
 
       if (toast) {
         const label = button.dataset.copyLabel || 'Text';
-        toast.textContent = ok ? `${label} copied to clipboard` : `Unable to copy ${label.toLowerCase()}`;
+        toast.textContent = ok ? `${label} copied: ${value}` : `Couldn't copy. ${label}: ${value}`;
         toast.classList.add('is-visible');
         window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 1700);
+        toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), ok ? 1700 : 6000);
       }
 
       window.setTimeout(() => {
@@ -1155,12 +1095,10 @@ async function bootPortfolio() {
     initSystemDemos();
     initMobileMenu();
     if (reduceMotion || !hasGSAP) {
-      initPrincipleKinetic();
       fallbackReveal();
       return;
     }
 
-    initPrincipleKinetic();
     initScrollSequences();
     initWorkShowcaseMotion();
     initPointerLayer();
@@ -1279,315 +1217,6 @@ function initProjectAccumulation() {
   });
 }
 
-/* Certificate carousel — based on the MZA carousel supplied by Kyle.
-   Adapted to coexist with the portfolio's vertical scroll and support
-   multiple credentials with keyboard, drag, pagination, and auto-cycle. */
-class MzaCarousel {
-  constructor(root, opts = {}) {
-    if (!root) return;
-    this.root = root;
-    this.viewport = root.querySelector('.mzaCarousel-viewport');
-    this.track = root.querySelector('.mzaCarousel-track');
-    this.slides = Array.from(root.querySelectorAll('.mzaCarousel-slide'));
-    this.prevBtn = root.querySelector('.mzaCarousel-prev');
-    this.nextBtn = root.querySelector('.mzaCarousel-next');
-    this.pagination = root.querySelector('.mzaCarousel-pagination');
-    this.progressBar = root.querySelector('.mzaCarousel-progressBar');
-    this.isFF = typeof InstallTrigger !== 'undefined';
-    this.n = this.slides.length;
-    if (!this.viewport || !this.track || !this.n) return;
-
-    this.state = {
-      index: 0, pos: 0, width: 0, height: 0, gap: 28,
-      dragging: false, pointerId: null, x0: 0, v: 0, t0: 0,
-      animating: false, hovering: false, startTime: 0, pausedAt: 0, rafId: 0
-    };
-    this.opts = Object.assign({
-      gap: 28, peek: .15, rotateY: 34, zDepth: 150, scaleDrop: .09,
-      blurMax: 2, activeLeftBias: .12, interval: 4500, transitionMs: 900,
-      keyboard: true,
-      breakpoints: [
-        { mq: '(max-width: 1200px)', gap: 24, peek: .12, rotateY: 28, zDepth: 120, scaleDrop: .08, activeLeftBias: .1 },
-        { mq: '(max-width: 1000px)', gap: 18, peek: .09, rotateY: 22, zDepth: 90, scaleDrop: .07, activeLeftBias: .09 },
-        { mq: '(max-width: 768px)', gap: 14, peek: .06, rotateY: 16, zDepth: 70, scaleDrop: .06, activeLeftBias: .08 },
-        { mq: '(max-width: 560px)', gap: 12, peek: .05, rotateY: 12, zDepth: 60, scaleDrop: .05, activeLeftBias: .07 }
-      ]
-    }, opts);
-
-    if (this.isFF) {
-      this.opts.rotateY = 10;
-      this.opts.zDepth = 0;
-      this.opts.blurMax = 0;
-    }
-    this._init();
-  }
-
-  _init() {
-    this._setupDots();
-    this._bind();
-    this._preloadImages();
-    this._measure();
-    this.goTo(0, false);
-    if (this.n > 1) {
-      this._startCycle();
-      this._loop();
-    } else {
-      this.root.dataset.single = 'true';
-      if (this.prevBtn) this.prevBtn.disabled = true;
-      if (this.nextBtn) this.nextBtn.disabled = true;
-      this._render(true);
-    }
-  }
-
-  _preloadImages() {
-    this.slides.forEach(sl => {
-      const card = sl.querySelector('.mzaCard');
-      if (!card) return;
-      const bg = getComputedStyle(card).getPropertyValue('--mzaCard-bg');
-      const m = /url\((?:'|")?([^'")]+)(?:'|")?\)/.exec(bg);
-      if (m?.[1]) { const img = new Image(); img.src = m[1]; }
-    });
-  }
-
-  _setupDots() {
-    if (!this.pagination) return;
-    this.pagination.innerHTML = '';
-    this.dots = this.slides.map((_, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'mzaCarousel-dot';
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-label', `Go to certificate ${i + 1}`);
-      b.addEventListener('click', () => this.goTo(i));
-      this.pagination.appendChild(b);
-      return b;
-    });
-  }
-
-  _bind() {
-    this.prevBtn?.addEventListener('click', () => this.prev());
-    this.nextBtn?.addEventListener('click', () => this.next());
-
-    if (this.opts.keyboard) {
-      this.root.addEventListener('keydown', e => {
-        if (e.key === 'ArrowLeft') this.prev();
-        if (e.key === 'ArrowRight') this.next();
-      });
-    }
-
-    const pe = this.viewport;
-    if (!isCoarsePointer) {
-      pe.addEventListener('pointerdown', e => this._onDragStart(e));
-      pe.addEventListener('pointermove', e => this._onDragMove(e));
-      pe.addEventListener('pointerup', e => this._onDragEnd(e));
-      pe.addEventListener('pointercancel', e => this._onDragEnd(e));
-      pe.addEventListener('pointermove', e => this._onTilt(e));
-    }
-
-    this.root.addEventListener('mouseenter', () => {
-      this.state.hovering = true;
-      this.state.pausedAt = performance.now();
-    });
-    this.root.addEventListener('mouseleave', () => {
-      if (this.state.pausedAt) {
-        this.state.startTime += performance.now() - this.state.pausedAt;
-        this.state.pausedAt = 0;
-      }
-      this.state.hovering = false;
-      this.root.style.setProperty('--mzaTiltX', '0');
-      this.root.style.setProperty('--mzaTiltY', '0');
-      this._render();
-    });
-
-    if ('ResizeObserver' in window) {
-      this.ro = new ResizeObserver(() => this._measure());
-      this.ro.observe(this.viewport);
-    } else {
-      window.addEventListener('resize', () => this._measure());
-    }
-
-    this.opts.breakpoints.forEach(bp => {
-      const m = window.matchMedia(bp.mq);
-      const apply = () => {
-        if (!m.matches) return;
-        Object.keys(bp).forEach(k => { if (k !== 'mq') this.opts[k] = bp[k]; });
-        this._measure();
-        this._render();
-      };
-      m.addEventListener?.('change', apply);
-      if (!m.addEventListener) m.addListener?.(apply);
-      if (m.matches) apply();
-    });
-  }
-
-  _measure() {
-    const viewRect = this.viewport.getBoundingClientRect();
-    this.state.width = viewRect.width;
-    this.state.height = viewRect.height;
-    this.state.gap = this.opts.gap;
-    this.slideW = Math.min(940, Math.max(280, this.state.width * (1 - this.opts.peek * 2)));
-    this._render();
-  }
-
-  _onTilt(e) {
-    const r = this.viewport.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    const mx = (e.clientX - r.left) / r.width - .5;
-    const my = (e.clientY - r.top) / r.height - .5;
-    this.root.style.setProperty('--mzaTiltX', (my * -6).toFixed(3));
-    this.root.style.setProperty('--mzaTiltY', (mx * 6).toFixed(3));
-    this._render();
-  }
-
-  _onDragStart(e) {
-    if (this.n <= 1) return;
-    if (e.target.closest('a, button, input, textarea, select')) return;
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    e.preventDefault();
-    this.state.dragging = true;
-    this.state.pointerId = e.pointerId;
-    this.viewport.setPointerCapture?.(e.pointerId);
-    this.state.x0 = e.clientX;
-    this.state.t0 = performance.now();
-    this.state.v = 0;
-    this.state.pausedAt = performance.now();
-  }
-
-  _onDragMove(e) {
-    if (!this.state.dragging || e.pointerId !== this.state.pointerId) return;
-    const dx = e.clientX - this.state.x0;
-    const dt = Math.max(16, performance.now() - this.state.t0);
-    this.state.v = dx / dt;
-    const slideSpan = this.slideW + this.state.gap;
-    this.state.pos = this._mod(this.state.index - dx / slideSpan, this.n);
-    this._render();
-  }
-
-  _onDragEnd(e) {
-    if (!this.state.dragging || (e && e.pointerId !== this.state.pointerId)) return;
-    this.state.dragging = false;
-    try { if (this.state.pointerId != null) this.viewport.releasePointerCapture?.(this.state.pointerId); } catch {}
-    this.state.pointerId = null;
-    if (this.state.pausedAt) {
-      this.state.startTime += performance.now() - this.state.pausedAt;
-      this.state.pausedAt = 0;
-    }
-    const threshold = .18;
-    const v = this.state.v;
-    let target = Math.round(this.state.pos - Math.sign(v) * (Math.abs(v) > threshold ? .5 : 0));
-    this.goTo(this._mod(target, this.n));
-  }
-
-  _startCycle() {
-    this.state.startTime = performance.now();
-    this._renderProgress(0);
-  }
-
-  _loop() {
-    const step = t => {
-      if (!this.state.dragging && !this.state.hovering && !this.state.animating) {
-        const elapsed = t - this.state.startTime;
-        const p = Math.min(1, elapsed / this.opts.interval);
-        this._renderProgress(p);
-        if (elapsed >= this.opts.interval) this.next();
-      }
-      this.state.rafId = requestAnimationFrame(step);
-    };
-    this.state.rafId = requestAnimationFrame(step);
-  }
-
-  _renderProgress(p) { if (this.progressBar) this.progressBar.style.transform = `scaleX(${p})`; }
-  prev() { if (this.n > 1) this.goTo(this._mod(this.state.index - 1, this.n)); }
-  next() { if (this.n > 1) this.goTo(this._mod(this.state.index + 1, this.n)); }
-
-  goTo(i, animate = true) {
-    if (this.n <= 1) {
-      this.state.index = this.state.pos = 0;
-      this.state.animating = false;
-      this._render(true);
-      return;
-    }
-    const start = this.state.pos || this.state.index;
-    const end = this._nearest(start, i);
-    const dur = animate ? this.opts.transitionMs : 0;
-    const t0 = performance.now();
-    const ease = x => 1 - Math.pow(1 - x, 4);
-    this.state.animating = true;
-    const step = now => {
-      const t = dur ? Math.min(1, (now - t0) / dur) : 1;
-      const p = dur ? ease(t) : 1;
-      this.state.pos = start + (end - start) * p;
-      this._render();
-      if (t < 1) requestAnimationFrame(step); else this._afterSnap(i);
-    };
-    requestAnimationFrame(step);
-  }
-
-  _afterSnap(i) {
-    this.state.index = this._mod(Math.round(this.state.pos), this.n);
-    this.state.pos = this.state.index;
-    this.state.animating = false;
-    this._render(true);
-    this._startCycle();
-  }
-
-  _nearest(from, target) {
-    let d = target - Math.round(from);
-    if (d > this.n / 2) d -= this.n;
-    if (d < -this.n / 2) d += this.n;
-    return Math.round(from) + d;
-  }
-  _mod(i, n) { return ((i % n) + n) % n; }
-
-  _render(markActive = false) {
-    if (!this.slideW) return;
-    const span = this.slideW + this.state.gap;
-    const tiltX = parseFloat(this.root.style.getPropertyValue('--mzaTiltX') || 0);
-    const tiltY = parseFloat(this.root.style.getPropertyValue('--mzaTiltY') || 0);
-
-    for (let i = 0; i < this.n; i++) {
-      let d = i - this.state.pos;
-      if (d > this.n / 2) d -= this.n;
-      if (d < -this.n / 2) d += this.n;
-      const weight = Math.max(0, 1 - Math.abs(d) * 2);
-      const biasActive = this.n > 1 ? -this.slideW * this.opts.activeLeftBias * weight : 0;
-      const tx = d * span + biasActive - this.slideW / 2;
-      const depth = -Math.abs(d) * this.opts.zDepth;
-      const rot = -d * this.opts.rotateY + (this.n === 1 ? tiltY * .25 : 0);
-      const rotX = this.n === 1 ? tiltX * .2 : 0;
-      const scale = 1 - Math.min(Math.abs(d) * this.opts.scaleDrop, .42);
-      const blur = Math.min(Math.abs(d) * this.opts.blurMax, this.opts.blurMax);
-      const s = this.slides[i];
-
-      if (this.isFF) {
-        s.style.transform = `translate(${tx}px,-50%) scale(${scale})`;
-        s.style.filter = 'none';
-      } else {
-        s.style.transform = `translate3d(${tx}px,-50%,${depth}px) rotateX(${rotX}deg) rotateY(${rot}deg) scale(${scale})`;
-        s.style.filter = `blur(${blur}px)`;
-      }
-      s.style.zIndex = Math.round(1000 - Math.abs(d) * 10);
-      if (markActive) s.dataset.state = Math.round(this.state.index) === i ? 'active' : 'rest';
-
-      const card = s.querySelector('.mzaCard');
-      if (!card) continue;
-      const parBase = Math.max(-1, Math.min(1, -d));
-      const parX = parBase * 48 + tiltY * 2;
-      const parY = tiltX * -1.5;
-      const bgX = parBase * -64 + tiltY * -2.4;
-      card.style.setProperty('--mzaParX', `${parX.toFixed(2)}px`);
-      card.style.setProperty('--mzaParY', `${parY.toFixed(2)}px`);
-      card.style.setProperty('--mzaParBgX', `${bgX.toFixed(2)}px`);
-      card.style.setProperty('--mzaParBgY', `${(parY * .35).toFixed(2)}px`);
-    }
-
-    const active = this._mod(Math.round(this.state.pos), this.n);
-    this.dots?.forEach((d, i) => d.setAttribute('aria-selected', i === active ? 'true' : 'false'));
-  }
-}
-
-const certificateCarousel = document.getElementById('mzaCarousel');
-if (certificateCarousel) new MzaCarousel(certificateCarousel, { transitionMs: 900 });
 
 /* =========================================
    PORTFOLIO COMMEND
@@ -1616,14 +1245,15 @@ async function loadCommendCount() {
       }
     );
 
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
+    if (data?.[0]?.count === undefined) throw new Error("No count in response");
 
-    if (data?.[0]?.count !== undefined) {
-      commendCount.textContent = data[0].count;
-    }
-
+    commendCount.textContent = data[0].count;
+    commendButton.closest(".commend-wrap").hidden = false;
   } catch (error) {
-    console.error("Unable to load commend count:", error);
+    // Backend unreachable: keep the widget hidden rather than show a fake 0 and a button that always fails.
+    console.warn("Commend widget hidden, count unavailable:", error);
   }
 }
 
@@ -1836,285 +1466,53 @@ experimentCards.forEach((card) => {
   );
 });
 
-/* ============================================================
-   CAPABILITIES — SCROLL-DRIVEN RIGHT-SIDE SEQUENCE
-   The original left-side heading/graphic is never modified.
-   ============================================================ */
 
+// Certificate list: hovering or focusing a row shows that certificate in the preview panel.
 (() => {
-  const section =
-    document.querySelector(
-      ".capabilities--sequence"
-    );
+  const list = document.querySelector('#certificates .certs__list');
+  const previews = document.querySelectorAll('#certificates [data-cert-preview]');
+  if (!list || !previews.length) return;
+  const show = (link) => {
+    if (!link || link.classList.contains('is-previewed')) return;
+    list.querySelectorAll('.is-previewed').forEach((el) => el.classList.remove('is-previewed'));
+    link.classList.add('is-previewed');
+    previews.forEach((img) => img.classList.toggle('is-active', img.dataset.certPreview === link.dataset.cert));
+  };
+  list.addEventListener('pointerover', (e) => show(e.target.closest('a[data-cert]')));
+  list.addEventListener('focusin', (e) => show(e.target.closest('a[data-cert]')));
+  show(list.querySelector('a[data-cert]'));
+})();
 
-  if (!section) {
-    return;
-  }
+// Header backing appears once the page has scrolled.
+(() => {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  const sync = () => header.classList.toggle('is-scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', sync, { passive: true });
+  sync();
+})();
 
-  const title =
-    section.querySelector(
-      "#capability-title"
-    );
-
-  const description =
-    section.querySelector(
-      "#capability-description"
-    );
-
-  const tags =
-    section.querySelector(
-      "#capability-tags"
-    );
-
-  const number =
-    section.querySelector(
-      "#capability-number"
-    );
-
-  const progress =
-    section.querySelector(
-      "#capability-progress"
-    );
-
-  const progressLabel =
-    section.querySelector(
-      "#capability-progress-label"
-    );
-
-  const indicators =
-    [
-      ...section.querySelectorAll(
-        "[data-step-indicator]"
-      )
-    ];
-
-
-  const capabilities = [
-    {
-      number: "01",
-      title: "Front-end<br>Development",
-      description: "Responsive interfaces, interaction systems, and performance-minded builds designed to work cleanly across desktop and mobile.",
-      tags: ["HTML", "CSS", "JavaScript", "Responsive UI"]
-    },
-
-    {
-      number: "02",
-      title: "UI / UX<br>Design",
-      description: "Clear user flows, visual systems, and component-driven interface design focused on making complex interactions easier to understand.",
-      tags: ["User Flows", "Visual Systems", "Mobile UI", "Interaction Design"]
-    },
-
-    {
-      number: "03",
-      title: "Information<br>Systems",
-      description: "Practical systems for records, workflows, internal operations, databases, reporting, and everyday organizational processes.",
-      tags: ["Supabase", "PostgreSQL", "Databases", "Workflow Systems"]
-    },
-
-    {
-      number: "04",
-      title: "Motion &amp;<br>Prototyping",
-      description: "Sequence-driven animation, interaction studies, scroll behavior, and polished prototypes that give interfaces a stronger sense of response.",
-      tags: ["GSAP", "Anime.js", "Scroll Motion", "Prototyping"]
-    }
-  ];
-
-
-  let activeIndex = 0;
-  let pendingIndex = 0;
-  let changing = false;
-
-
-  function renderTags(values) {
-    tags.innerHTML = "";
-
-    values.forEach(
-      (value) => {
-        const item =
-          document.createElement(
-            "span"
-          );
-
-        item.textContent =
-          value;
-
-        tags.appendChild(
-          item
-        );
-      }
-    );
-  }
-
-
-  function updateIndicators(index) {
-    indicators.forEach(
-      (indicator, indicatorIndex) => {
-        indicator.classList.toggle(
-          "is-active",
-          indicatorIndex === index
-        );
-      }
-    );
-  }
-
-
-  function changeCapability(nextIndex) {
-    if (
-      nextIndex === activeIndex
-      ||
-      changing
-    ) {
-      return;
-    }
-
-    changing = true;
-
-    section.classList.add(
-      "is-changing"
-    );
-
-    window.setTimeout(
-      () => {
-        const item =
-          capabilities[nextIndex];
-
-        title.innerHTML =
-          item.title;
-
-        description.textContent =
-          item.description;
-
-        number.textContent =
-          item.number;
-
-        progressLabel.textContent =
-          `${item.number} — 04`;
-
-        renderTags(
-          item.tags
-        );
-
-        updateIndicators(
-          nextIndex
-        );
-
-        activeIndex =
-          nextIndex;
-
-        section.classList.remove(
-          "is-changing"
-        );
-
-        window.setTimeout(
-          () => {
-            changing = false;
-
-            if (
-              pendingIndex !== activeIndex
-            ) {
-              changeCapability(
-                pendingIndex
-              );
-            }
-          },
-          420
-        );
-      },
-      220
-    );
-  }
-
-
-  function updateSequence() {
-    const rect =
-      section.getBoundingClientRect();
-
-    const scrollDistance =
-      Math.max(
-        1,
-        section.offsetHeight -
-        window.innerHeight
-      );
-
-    let sectionProgress =
-      -rect.top /
-      scrollDistance;
-
-    sectionProgress =
-      Math.max(
-        0,
-        Math.min(
-          1,
-          sectionProgress
-        )
-      );
-
-    progress.style.width =
-      `${sectionProgress * 100}%`;
-
-    const nextIndex =
-      Math.min(
-        capabilities.length - 1,
-        Math.floor(
-          sectionProgress *
-          capabilities.length
-        )
-      );
-
-    pendingIndex =
-      nextIndex;
-
-    if (
-      nextIndex !== activeIndex
-    ) {
-      changeCapability(
-        nextIndex
-      );
-    }
-  }
-
-
-  let frameRequested =
-    false;
-
-
-  function requestSequenceUpdate() {
-    if (frameRequested) {
-      return;
-    }
-
-    frameRequested =
-      true;
-
-    window.requestAnimationFrame(
-      () => {
-        updateSequence();
-
-        frameRequested =
-          false;
-      }
-    );
-  }
-
-
-  window.addEventListener(
-    "scroll",
-    requestSequenceUpdate,
-    {
-      passive: true
-    }
-  );
-
-  window.addEventListener(
-    "resize",
-    requestSequenceUpdate
-  );
-
-
-  renderTags(
-    capabilities[0].tags
-  );
-
-  updateIndicators(0);
-  updateSequence();
+// Scrollspy: mark the menu link whose section crosses the upper third of the screen.
+(() => {
+  const links = [...document.querySelectorAll('.desktop-nav a[href^="#"], .mobile-menu a[href^="#"]')];
+  const targets = [...new Set(links.map((a) => a.getAttribute('href')))]
+    .map((id) => document.querySelector(id)).filter(Boolean);
+  if (!targets.length) return;
+  let current = null, queued = false;
+  const update = () => {
+    queued = false;
+    const line = window.innerHeight * 0.35;
+    // Last match wins, so a nested target (Certificates inside About) beats its parent.
+    const hit = targets.filter((t) => { const r = t.getBoundingClientRect(); return r.top <= line && r.bottom > line; }).pop();
+    const id = hit ? '#' + hit.id : null;
+    if (id === current) return;
+    current = id;
+    links.forEach((a) => {
+      if (a.getAttribute('href') === id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();

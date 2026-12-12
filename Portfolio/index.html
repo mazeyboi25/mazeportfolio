@@ -2,12 +2,6 @@
 
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="#070611" name="theme-color"/>
-<meta content="Portfolio of Kyle Benedict T. Ochavillo — BS Computer Science undergraduate, systems developer, and web designer based in Mindanao, Philippines." name="description"/>
-<title>maZe</title>
-<link rel="icon" type="image/png" href="assets/mazelogo.png"/>
  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070611">
@@ -17,7 +11,7 @@
     content="Portfolio of Kyle Benedict T. Ochavillo — BS Computer Science undergraduate, systems developer, and web designer based in Mindanao, Philippines."
   >
 
-  <title>maZe</title>
+  <title>Kyle Ochavillo, web systems developer | maZe</title>
   <link rel="icon" type="image/png" href="assets/mazelogo.png">
 
   <!-- Facebook / Messenger -->
@@ -58,13 +52,14 @@
 <link href="styles.css" rel="stylesheet"/>
 </head>
 <body class="is-loading">
+<a class="skip-link" href="#work">Skip to content</a>
 <div aria-hidden="true" class="noise"></div>
 <div aria-hidden="true" class="cursor-dot"></div>
 <div aria-hidden="true" class="cursor-ring"></div>
 <div aria-atomic="true" aria-live="polite" class="copy-toast" role="status"></div>
 <div aria-hidden="true" class="loader">
 <div class="loader__top">
-<span>KYLE® / PORTFOLIO</span>
+<span>KYLE / PORTFOLIO</span>
 <span class="loader__counter">000</span>
 </div>
 <div class="loader__center">
@@ -79,13 +74,14 @@
 <span class="brand__mark">
   <img src="assets/mazetransparent.png" alt="maZe logo">
 </span>
-<span class="brand__name">maZe®</span>
+<span class="brand__name">maZe</span>
 </a>
 <nav aria-label="Primary navigation" class="desktop-nav">
-<a class="nav-link magnetic" href="#about"><span>01</span> About</a>
-<a class="nav-link magnetic" href="#work"><span>02</span> Work</a>
-<a class="nav-link magnetic" href="#certificates"><span>03</span> Certificates</a>
-<a class="nav-link magnetic" href="#experience"><span>04</span> Process</a>
+<a class="nav-link magnetic" href="#work">Work</a>
+<a class="nav-link magnetic" href="#about">About</a>
+<a class="nav-link magnetic" href="#certificates">Certificates</a>
+<a class="nav-link magnetic" href="#experience">Process</a>
+<a class="nav-link magnetic" href="#contact">Contact</a>
 </nav>
 <a class="availability magnetic" href="#contact">
 <span class="availability__dot"></span>
@@ -97,11 +93,11 @@
 </header>
 <div aria-hidden="true" class="mobile-menu" id="mobile-menu">
 <div class="mobile-menu__inner">
-<a href="#about">About <span>01</span></a>
-<a href="#work">Work <span>02</span></a>
-<a href="#certificates">Certificates <span>03</span></a>
-<a href="#experience">Process <span>04</span></a>
-<a href="#contact">Contact <span>05</span></a>
+<a href="#work">Work</a>
+<a href="#about">About</a>
+<a href="#certificates">Certificates</a>
+<a href="#experience">Process</a>
+<a href="#contact">Contact</a>
 </div>
 </div>
 <main id="top">
@@ -117,8 +113,6 @@
 </svg>
 <i class="motion-node motion-node--a"></i>
 <i class="motion-node motion-node--b"></i>
-<span class="motion-tag motion-tag--a">FLOW / 01</span>
-<span class="motion-tag motion-tag--b">STATE / ACTIVE</span>
 </div>
 <div class="hero__meta hero-anim">
 <p>Creative developer<br/>&amp; systems designer</p>
@@ -131,7 +125,7 @@
 <span class="hero-line"><span>MAZE</span></span>
 <span class="hero-line hero-line--outline"><span>BUILDS.</span></span>
 </h1>
-<p class="hero__dek hero-anim">I design and develop practical web systems with a strong focus on clarity, dependable workflows, and interfaces that feel considered from the first screen to the last interaction.</p>
+<p class="hero__dek hero-anim">I design and develop practical web systems. Three are live today, covering internship tracking, intern administration and job-order service records.</p>
 <div class="hero__contact-strip hero-anim">
 <div class="hero__profile-chip">
 <img alt="Professional portrait of Kyle Benedict T. Ochavillo" src="assets/kyle-headshot.png" width="520" height="520" decoding="async" fetchpriority="high"/>
@@ -141,16 +135,12 @@
 </span>
 </div>
 <div class="hero__quick-contact">
-<button class="magnetic copy-trigger" data-copy="kylebenedict25@gmail.com" data-copy-label="Email" type="button"><small>Email</small><strong>kylebenedict25@gmail.com</strong><span class="copy-state">COPY</span></button>
-<button class="magnetic copy-trigger" data-copy="+63 945 980 8903" data-copy-label="Phone" type="button"><small>Phone</small><strong>+63 945 980 8903</strong><span class="copy-state">COPY</span></button>
+<a class="magnetic copy-trigger" href="mailto:kylebenedict25@gmail.com" aria-label="Email kylebenedict25@gmail.com" data-copy="kylebenedict25@gmail.com" data-copy-label="Email"><small>Email</small><strong>kylebenedict25@gmail.com</strong><span class="copy-state">WRITE</span></a>
+<a class="magnetic copy-trigger" href="tel:+639459808903" aria-label="Call +63 945 980 8903" data-copy="+63 945 980 8903" data-copy-label="Phone"><small>Phone</small><strong>+63 945 980 8903</strong><span class="copy-state">CALL</span></a>
 </div>
 </div>
 </div>
 <div aria-label="Animated map of the Philippines with Mindanao highlighted" class="hero__map-card">
-<div class="map-card__top">
-<span>LOCATION / 8.4822° N</span>
-<span>PH — 2026</span>
-</div>
 <div class="map-frame">
 <div aria-hidden="true" class="map-grid"></div>
 <div aria-hidden="true" class="map-scan"></div>
@@ -222,10 +212,6 @@
 <div aria-hidden="true" class="mindanao-pin"><i></i><i></i><b></b></div>
 <div class="mindanao-label"><span>BASE</span><strong>MINDANAO</strong><small>CDO · Philippines</small></div>
 </div>
-<div class="map-card__bottom">
-<span>LOCAL ROOTS / DIGITAL REACH</span>
-<span class="map-status"><i></i> ONLINE</span>
-</div>
 </div>
 </div>
 <div class="hero__footer hero-anim">
@@ -237,77 +223,6 @@
 <span>Explore the systems</span>
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 4v15m0 0-6-6m6 6 6-6"></path></svg>
 </a>
-</div>
-</section>
-<section class="intro section-pad" id="about">
-<div class="section-index reveal">/ 00 — Profile</div>
-<div class="profile-showcase">
-<div class="profile-hero-card">
-<img alt="Professional portfolio portrait of Kyle Benedict T. Ochavillo" src="assets/kyle-professional.png" width="1200" height="675" decoding="async" loading="lazy"/>
-<div class="profile-hero-card__copy">
-<span class="profile-overline">Computer Science · Systems · Web</span>
-<h2>Hello, I’m Kyle.</h2>
-<p><strong>Kyle Benedict T. Ochavillo</strong><br/>Undergraduate BS Computer Science student at the University of Science and Technology of Southern Philippines — <span class="nowrap-location">Cagayan de Oro.</span></p>
-<a
-  class="profile-contact-button magnetic"
-  href="https://mail.google.com/mail/?view=cm&fs=1&to=kylebenedict25@gmail.com"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  Email me <span>↗</span>
-</a>
-</div>
-<div class="profile-hero-card__location">Mindanao, Philippines</div>
-</div>
-<div class="profile-intro-grid">
-<div class="profile-intro-main">
-<p class="profile-intro-label reveal">About me</p>
-<h3 class="profile-intro-title split-reveal">I’m learning how to turn code, logic, and ideas into systems people can actually use.</h3>
-</div>
-<div class="profile-intro-side reveal">
-<div aria-hidden="true" class="profile-signal">
-<span class="profile-signal__core"></span>
-<i class="profile-signal__node profile-signal__node--1"></i>
-<i class="profile-signal__node profile-signal__node--2"></i>
-<i class="profile-signal__node profile-signal__node--3"></i>
-<b>LEARNING / ADAPTIVE</b>
-</div>
-<p>I’m very open to learning more about coding and algorithms, and I’m always willing to step into unfamiliar tools, skills, and roles. I enjoy understanding how a problem works first, then building a solution that is clear, practical, and dependable.</p>
-<p>My current portfolio reflects that mindset through administrative systems, internship workflows, service-record tools, and interface work that connects software logic with real day-to-day processes.</p>
-</div>
-</div>
-<div class="profile-details-grid">
-<article class="profile-detail reveal">
-<span>01 / Education</span>
-<h4>BS Computer Science</h4>
-<p>University of Science and Technology of Southern Philippines — Cagayan de Oro</p>
-</article>
-<article class="profile-detail reveal">
-<span>02 / Learning</span>
-<h4>Coding &amp; Algorithms</h4>
-<p>Growing my foundations in programming, problem solving, algorithms, systems development, and modern web technologies.</p>
-</article>
-<article class="profile-detail reveal">
-<span>03 / Open to</span>
-<h4>New Skills &amp; Roles</h4>
-<p>Open to new responsibilities, collaborative projects, unfamiliar technologies, and roles that push me to learn quickly.</p>
-</article>
-</div>
-<div class="profile-contact-panel reveal">
-<div>
-<span class="kicker">Direct contact</span>
-<p>For projects, opportunities, collaboration, or a conversation about what I’m building.</p>
-</div>
-<div class="profile-contact-links">
-<button class="copy-trigger" data-copy="kylebenedict25@gmail.com" data-copy-label="Email" type="button"><span>Email</span><strong>kylebenedict25@gmail.com</strong><b class="copy-state">COPY</b></button>
-<button class="copy-trigger" data-copy="+63 945 980 8903" data-copy-label="Phone" type="button"><span>Phone</span><strong>+63 945 980 8903</strong><b class="copy-state">COPY</b></button>
-</div>
-</div>
-</div>
-<div class="intro__stats">
-<div class="stat reveal"><span class="stat__value" data-count="03" data-stat-source="flagship">00</span><span>Flagship systems</span></div>
-<div class="stat reveal"><span class="stat__value" data-count="04" data-stat-source="small">00</span><span>Small projects</span></div>
-<div class="stat reveal"><span class="stat__value" data-count="05" data-stat-source="certificates">00</span><span>Certificates</span></div>
 </div>
 </section>
 <section aria-labelledby="work-title" class="work section-pad" id="work">
@@ -328,24 +243,18 @@
 <article class="project-card" data-project="01">
 <div class="project-card__info">
 <div>
-<p class="project-meta">Student Portal · OJT Workflow · 2026</p>
+<p class="project-meta">Student portal · On-the-job training · 2026</p>
 <h3>InternTrack<br/>Student</h3>
 </div>
-<p>A student-facing internship portal for document submissions, OJT-hour monitoring, requirements progress, DTR access, ID requests, and day-to-day internship tracking.</p>
-<a aria-label="Open InternTrack Student Portal" class="project-link magnetic" href="https://pgmo-ojt.vercel.app" rel="noopener noreferrer" target="_blank">Visit pgmo-ojt.vercel.app <span>↗</span></a>
+<p>A portal for interns in the provincial government’s on-the-job training (OJT) program. They submit documents, track their required hours and requirements, check their daily time records (DTR), and request IDs.</p>
+<ul class="project-stack" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li><li>Vercel</li></ul>
+<a aria-label="Open the InternTrack Student sign-in page (opens in a new tab)" class="project-link magnetic" href="https://pgmo-ojt.vercel.app" rel="noopener noreferrer" target="_blank">Live at pgmo-ojt.vercel.app · sign-in required <span>↗</span></a>
 </div>
 <div class="project-card__visual project-card__visual--screenshot">
-<a aria-label="Open InternTrack Student Portal live website" class="project-screenshot-link" href="https://pgmo-ojt.vercel.app" rel="noopener noreferrer" target="_blank">
+<a aria-label="Open the InternTrack Student sign-in page (opens in a new tab)" class="project-screenshot-link" href="https://pgmo-ojt.vercel.app" rel="noopener noreferrer" target="_blank">
 <span aria-hidden="true" class="project-browser-bar"><span class="project-browser-dots"><i></i><i></i><i></i></span><span>pgmo-ojt.vercel.app</span><b>LIVE</b></span>
-<span class="project-screen project-screen--student"><span class="system-shot"><img alt="InternTrack Student Portal dashboard" decoding="async" loading="lazy" src="assets/interntrack-student.png"/><span aria-hidden="true" class="accum-graphic accum-graphic--student" data-accum-graphic="">
-<span class="accum-orbit accum-piece" data-r="-35" data-s="0.55" data-x="-70" data-y="55"></span>
-<span class="accum-ring accum-piece" data-r="28" data-s="0.45" data-x="85" data-y="-50"><i></i><b>100%</b><small>OJT HOURS</small></span>
-<span class="accum-chip accum-chip--a accum-piece" data-r="-16" data-s="0.68" data-x="-95" data-y="-30"><b>240</b><small>COMPLETED HOURS</small></span>
-<span class="accum-chip accum-chip--b accum-piece" data-r="14" data-s="0.7" data-x="90" data-y="45"><b>12</b><small>APPROVED</small></span>
-<span class="accum-dot accum-dot--a accum-piece" data-r="0" data-s="0.2" data-x="-120" data-y="40"></span>
-<span class="accum-dot accum-dot--b accum-piece" data-r="0" data-s="0.2" data-x="110" data-y="-70"></span>
-</span></span></span>
-<span class="project-live-badge">OPEN SYSTEM <b>↗</b></span>
+<span class="project-screen project-screen--student"><span class="system-shot"><img alt="InternTrack Student Portal dashboard" decoding="async" loading="lazy" src="assets/interntrack-student.png"/></span></span>
+<span class="project-live-badge">SIGN-IN PAGE <b>↗</b></span>
 </a>
 <span class="project-number">01</span>
 </div>
@@ -353,24 +262,18 @@
 <article class="project-card" data-project="02">
 <div class="project-card__info">
 <div>
-<p class="project-meta">Admin Portal · Monitoring · Documents · 2026</p>
+<p class="project-meta">Staff dashboard · Monitoring · Records · 2026</p>
 <h3>InternTrack<br/>Admin</h3>
 </div>
-<p>The administrative side of InternTrack for student monitoring, applications, DTR records, documents, certificates, reports, and the workflows used by the Provincial Government internship program.</p>
-<a aria-label="Open InternTrack Admin" class="project-link magnetic" href="https://pgmo-admin.vercel.app" rel="noopener noreferrer" target="_blank">Visit pgmo-admin.vercel.app <span>↗</span></a>
+<p>The staff side of InternTrack, for the provincial government’s internship program: applications, intern monitoring, daily time records, documents, certificates and reports.</p>
+<ul class="project-stack" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li><li>Vercel</li></ul>
+<a aria-label="Open the InternTrack Admin sign-in page (opens in a new tab)" class="project-link magnetic" href="https://pgmo-admin.vercel.app" rel="noopener noreferrer" target="_blank">Live at pgmo-admin.vercel.app · sign-in required <span>↗</span></a>
 </div>
 <div class="project-card__visual project-card__visual--screenshot">
-<a aria-label="Open InternTrack Admin live website" class="project-screenshot-link" href="https://pgmo-admin.vercel.app" rel="noopener noreferrer" target="_blank">
+<a aria-label="Open the InternTrack Admin sign-in page (opens in a new tab)" class="project-screenshot-link" href="https://pgmo-admin.vercel.app" rel="noopener noreferrer" target="_blank">
 <span aria-hidden="true" class="project-browser-bar"><span class="project-browser-dots"><i></i><i></i><i></i></span><span>pgmo-admin.vercel.app</span><b>LIVE</b></span>
-<span class="project-screen project-screen--admin"><span class="system-shot"><img alt="InternTrack Admin portal login and landing page" decoding="async" loading="lazy" src="assets/interntrack-admin.png"/><span aria-hidden="true" class="accum-graphic accum-graphic--admin" data-accum-graphic="">
-<span class="admin-flow-line admin-flow-line--one accum-piece" data-r="-12" data-s="0.5" data-x="-120" data-y="0"></span>
-<span class="admin-flow-line admin-flow-line--two accum-piece" data-r="18" data-s="0.5" data-x="100" data-y="35"></span>
-<span class="admin-node admin-node--core accum-piece" data-r="-20" data-s="0.4" data-x="-20" data-y="-80"><i></i><b>ADMIN</b><small>CONTROL</small></span>
-<span class="admin-node admin-node--a accum-piece" data-r="-24" data-s="0.55" data-x="-110" data-y="55"><b>STUDENTS</b><small>MONITORING</small></span>
-<span class="admin-node admin-node--b accum-piece" data-r="24" data-s="0.55" data-x="120" data-y="-45"><b>DOCUMENTS</b><small>WORKFLOW</small></span>
-<span class="admin-node admin-node--c accum-piece" data-r="15" data-s="0.55" data-x="95" data-y="75"><b>REPORTS</b><small>RECORDS</small></span>
-</span></span></span>
-<span class="project-live-badge">OPEN SYSTEM <b>↗</b></span>
+<span class="project-screen project-screen--admin"><span class="system-shot"><img alt="InternTrack Admin portal login and landing page" decoding="async" loading="lazy" src="assets/interntrack-admin.png"/></span></span>
+<span class="project-live-badge">SIGN-IN PAGE <b>↗</b></span>
 </a>
 <span class="project-number">02</span>
 </div>
@@ -378,23 +281,18 @@
 <article class="project-card" data-project="03">
 <div class="project-card__info">
 <div>
-<p class="project-meta">HRMO · Employee Service History · 2026</p>
+<p class="project-meta">HR records · Employee service history · 2026</p>
 <h3>Job Order<br/>Service Record</h3>
 </div>
-<p>An HRMO service-record platform for organizing and reviewing employee job-order history, active service periods, records, and related personnel information in one focused system.</p>
-<a aria-label="Open Job Order Service Record" class="project-link magnetic" href="https://jo-servicerecord.vercel.app" rel="noopener noreferrer" target="_blank">Visit jo-servicerecord.vercel.app <span>↗</span></a>
+<p>A record system for the Human Resource Management Office (HRMO). It keeps job-order employees’ service history, active service periods, appointment documents and reports in one place.</p>
+<ul class="project-stack" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li><li>Vercel</li></ul>
+<a aria-label="Open the Job Order Service Record sign-in page (opens in a new tab)" class="project-link magnetic" href="https://jo-servicerecord.vercel.app" rel="noopener noreferrer" target="_blank">Live at jo-servicerecord.vercel.app · sign-in required <span>↗</span></a>
 </div>
 <div class="project-card__visual project-card__visual--screenshot">
-<a aria-label="Open Job Order Service Record live website" class="project-screenshot-link" href="https://jo-servicerecord.vercel.app" rel="noopener noreferrer" target="_blank">
+<a aria-label="Open the Job Order Service Record sign-in page (opens in a new tab)" class="project-screenshot-link" href="https://jo-servicerecord.vercel.app" rel="noopener noreferrer" target="_blank">
 <span aria-hidden="true" class="project-browser-bar"><span class="project-browser-dots"><i></i><i></i><i></i></span><span>jo-servicerecord.vercel.app</span><b>LIVE</b></span>
-<span class="project-screen project-screen--service"><span class="system-shot"><img alt="Job Order Service Record login interface" decoding="async" loading="lazy" src="assets/job-order-service-record.png"/><span aria-hidden="true" class="accum-graphic accum-graphic--service" data-accum-graphic="">
-<span class="service-history-line accum-piece" data-r="0" data-s="0.35" data-x="0" data-y="-120"></span>
-<span class="history-node history-node--a accum-piece" data-r="-18" data-s="0.6" data-x="-95" data-y="-45"><i></i><b>2024</b><small>SERVICE RECORD</small></span>
-<span class="history-node history-node--b accum-piece" data-r="16" data-s="0.6" data-x="105" data-y="15"><i></i><b>2025</b><small>ACTIVE HISTORY</small></span>
-<span class="history-node history-node--c accum-piece" data-r="-12" data-s="0.6" data-x="-80" data-y="85"><i></i><b>2026</b><small>CURRENT</small></span>
-<span class="history-status accum-piece" data-r="22" data-s="0.45" data-x="90" data-y="-80"><i></i> ACTIVE SERVICE</span>
-</span></span></span>
-<span class="project-live-badge">OPEN SYSTEM <b>↗</b></span>
+<span class="project-screen project-screen--service"><span class="system-shot"><img alt="Job Order Service Record login interface" decoding="async" loading="lazy" src="assets/job-order-service-record.png"/></span></span>
+<span class="project-live-badge">SIGN-IN PAGE <b>↗</b></span>
 </a>
 <span class="project-number">03</span>
 </div>
@@ -885,12 +783,89 @@
 
 
 </section>
-<section aria-label="Capabilities" class="marquee">
+<section class="intro section-pad" id="about">
+<div class="section-index reveal">/ 02 — Profile</div>
+<div class="profile-showcase">
+<div class="profile-hero-card">
+<img alt="Professional portfolio portrait of Kyle Benedict T. Ochavillo" src="assets/kyle-professional.png" width="1200" height="675" decoding="async" loading="lazy"/>
+<div class="profile-hero-card__copy">
+<span class="profile-overline">Computer Science · Systems · Web</span>
+<h2>Hello, I’m Kyle.</h2>
+<p><strong>Kyle Benedict T. Ochavillo</strong><br/>Undergraduate BS Computer Science student at the University of Science and Technology of Southern Philippines — <span class="nowrap-location">Cagayan de Oro.</span></p>
+<a
+  class="profile-contact-button magnetic"
+  href="mailto:kylebenedict25@gmail.com"
+>
+  Email me <span>↗</span>
+</a>
+</div>
+<div class="profile-hero-card__location">Mindanao, Philippines</div>
+</div>
+<div class="profile-intro-grid">
+<div class="profile-intro-main">
+<p class="profile-intro-label reveal">About me</p>
+<h3 class="profile-intro-title split-reveal">I turn code, logic, and ideas into systems people can use every day.</h3>
+</div>
+<div class="profile-intro-side reveal">
+<div aria-hidden="true" class="profile-signal">
+<span class="profile-signal__core"></span>
+<i class="profile-signal__node profile-signal__node--1"></i>
+<i class="profile-signal__node profile-signal__node--2"></i>
+<i class="profile-signal__node profile-signal__node--3"></i>
+</div>
+<p>I’m still a computer science student, and I’m always willing to step into unfamiliar tools, skills, and roles. I enjoy understanding how a problem works first, then building a solution that is clear, practical, and dependable.</p>
+<p>My current portfolio reflects that mindset through administrative systems, internship workflows, service-record tools, and interface work that connects software logic with real day-to-day processes.</p>
+</div>
+</div>
+<div class="profile-details-grid">
+<article class="profile-detail reveal">
+<span>01 / Education</span>
+<h4>BS Computer Science</h4>
+<p>University of Science and Technology of Southern Philippines — Cagayan de Oro</p>
+</article>
+<article class="profile-detail reveal">
+<span>02 / Focus</span>
+<h4>Coding &amp; Algorithms</h4>
+<p>Programming, problem solving, algorithms, systems development, and modern web technologies.</p>
+</article>
+<article class="profile-detail reveal">
+<span>03 / Open to</span>
+<h4>New Skills &amp; Roles</h4>
+<p>Open to new responsibilities, collaborative projects, and unfamiliar technologies.</p>
+</article>
+</div>
+<div class="certs reveal" id="certificates">
+<h3 class="certs__title">Certificates</h3>
+<div class="certs__layout">
+<ul class="certs__list">
+<li><a data-cert="0" href="assets/certificates/ccna_pdf.pdf" target="_blank" rel="noopener noreferrer" aria-label="CCNA: Introduction to Networks certificate, PDF (opens in a new tab)"><img class="certs__thumb" alt="" src="assets/certificates/ccna_cert.png" width="2325" height="1575" loading="lazy" decoding="async"/><span><b>CCNA: Introduction to Networks</b><small>Cisco Networking Academy, through USTP · 26 Dec 2025</small></span><span aria-hidden="true">↗</span></a></li>
+<li><a data-cert="1" href="assets/certificates/DSA_Python_Certificate.pdf" target="_blank" rel="noopener noreferrer" aria-label="Data Structures &amp; Algorithms in Python certificate, PDF (opens in a new tab)"><img class="certs__thumb" alt="" src="assets/certificates/dsa_python_cert.png" width="1754" height="1241" loading="lazy" decoding="async"/><span><b>Data Structures &amp; Algorithms in Python</b><small>Simplilearn SkillUp · 28 Aug 2026</small></span><span aria-hidden="true">↗</span></a></li>
+<li><a data-cert="2" href="assets/certificates/SoftwareDevelopment_Certificate.pdf" target="_blank" rel="noopener noreferrer" aria-label="What is Software Development? certificate, PDF (opens in a new tab)"><img class="certs__thumb" alt="" src="assets/certificates/software_development_cert.png" width="1754" height="1241" loading="lazy" decoding="async"/><span><b>What is Software Development?</b><small>Simplilearn SkillUp · 28 Aug 2026</small></span><span aria-hidden="true">↗</span></a></li>
+<li><a data-cert="3" href="assets/certificates/CyberSecurity_Certificate.pdf" target="_blank" rel="noopener noreferrer" aria-label="Introduction to Cyber Security certificate, PDF (opens in a new tab)"><img class="certs__thumb" alt="" src="assets/certificates/cybersecurity_cert.png" width="1754" height="1241" loading="lazy" decoding="async"/><span><b>Introduction to Cyber Security</b><small>Simplilearn SkillUp · 28 Aug 2026</small></span><span aria-hidden="true">↗</span></a></li>
+<li><a data-cert="4" href="assets/certificates/AI_for_Beginners.pdf" target="_blank" rel="noopener noreferrer" aria-label="AI for Beginners certificate, PDF (opens in a new tab)"><img class="certs__thumb" alt="" src="assets/certificates/ai_for_beginners_cert.png" width="2105" height="1488" loading="lazy" decoding="async"/><span><b>AI for Beginners</b><small>HP LIFE · HP Foundation · 28 Aug 2026</small></span><span aria-hidden="true">↗</span></a></li>
+</ul>
+<div aria-hidden="true" class="certs__preview">
+<img class="is-active" data-cert-preview="0" alt="" src="assets/certificates/ccna_cert.png" width="2325" height="1575" loading="lazy" decoding="async"/>
+<img data-cert-preview="1" alt="" src="assets/certificates/dsa_python_cert.png" width="1754" height="1241" loading="lazy" decoding="async"/>
+<img data-cert-preview="2" alt="" src="assets/certificates/software_development_cert.png" width="1754" height="1241" loading="lazy" decoding="async"/>
+<img data-cert-preview="3" alt="" src="assets/certificates/cybersecurity_cert.png" width="1754" height="1241" loading="lazy" decoding="async"/>
+<img data-cert-preview="4" alt="" src="assets/certificates/ai_for_beginners_cert.png" width="2105" height="1488" loading="lazy" decoding="async"/>
+</div>
+</div>
+</div>
+</div>
+<div class="intro__stats">
+<div class="stat reveal"><span class="stat__value" data-count="03" data-stat-source="flagship">00</span><span>Flagship systems</span></div>
+<div class="stat reveal"><span class="stat__value" data-count="04" data-stat-source="small">00</span><span>Small projects</span></div>
+<div class="stat reveal"><span class="stat__value" data-count="05" data-stat-source="certificates">00</span><span>Certificates</span></div>
+</div>
+</section>
+<div aria-hidden="true" class="marquee">
 <div class="marquee__track">
 <span>WEB DEVELOPMENT ✦ UI/UX DESIGN ✦ SYSTEMS ✦ MOTION ✦ CREATIVE DIRECTION ✦</span>
 <span>WEB DEVELOPMENT ✦ UI/UX DESIGN ✦ SYSTEMS ✦ MOTION ✦ CREATIVE DIRECTION ✦</span>
 </div>
-</section>
+</div>
 <section class="tech-stack" aria-labelledby="tech-stack-title">
   <div class="tech-stack__head section-pad">
     <div>
@@ -1068,257 +1043,62 @@
     </div>
   </div>
 </section>
-<section class="capabilities capabilities--sequence" id="capabilities">
-  <div class="capabilities__sticky section-pad">
-
-    <div class="section-index reveal">/ 02 — Capabilities</div>
-
-    <div class="capabilities__layout capabilities__layout--sequence">
-
-      <!-- ORIGINAL LEFT SIDE — RETAINED -->
-      <div class="capabilities__lead">
-        <h2 class="display-title split-reveal">Built across<br/>disciplines.</h2>
-
-        <div aria-hidden="true" class="capability-graphic">
+<section aria-labelledby="capabilities-title" class="capabilities section-pad" id="capabilities">
+<div class="section-index reveal">/ 03 — Capabilities</div>
+<div class="capabilities__layout">
+<div class="capabilities__lead">
+<h2 class="display-title split-reveal" id="capabilities-title">Built across<br/>disciplines.</h2>
+<div aria-hidden="true" class="capability-graphic">
           <div class="capability-graphic__ring capability-graphic__ring--a"></div>
           <div class="capability-graphic__ring capability-graphic__ring--b"></div>
           <div class="capability-graphic__core"><span></span></div>
           <i class="capability-graphic__dot capability-graphic__dot--1"></i>
           <i class="capability-graphic__dot capability-graphic__dot--2"></i>
-          <b>DESIGN ↔ CODE</b>
         </div>
-      </div>
-
-      <!-- ONLY THIS SIDE CHANGES WHILE SCROLLING -->
-      <div class="capability-sequence" aria-live="polite">
-
-        <div class="capability-sequence__meta">
-          <span>CAPABILITIES / 04</span>
-          <span id="capability-progress-label">01 — 04</span>
-        </div>
-
-        <div class="capability-sequence__stage">
-
-          <div class="capability-sequence__counter">
-            <span id="capability-number">01</span>
-          </div>
-
-          <div class="capability-sequence__copy">
-            <span class="capability-sequence__eyebrow">WHAT I DO</span>
-
-            <h3 id="capability-title">Front-end<br/>Development</h3>
-
-            <p id="capability-description">
-              Responsive interfaces, interaction systems, and performance-minded builds designed to work cleanly across desktop and mobile.
-            </p>
-
-            <div class="capability-sequence__tags" id="capability-tags">
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>JavaScript</span>
-              <span>Responsive UI</span>
-            </div>
-          </div>
-
-          <div class="capability-sequence__steps" aria-hidden="true">
-            <span class="capability-step is-active" data-step-indicator="0">01</span>
-            <span class="capability-step" data-step-indicator="1">02</span>
-            <span class="capability-step" data-step-indicator="2">03</span>
-            <span class="capability-step" data-step-indicator="3">04</span>
-          </div>
-
-        </div>
-
-        <div class="capability-sequence__progress" aria-hidden="true">
-          <span id="capability-progress"></span>
-        </div>
-
-      </div>
-
-    </div>
-  </div>
-</section>
-<section aria-labelledby="certificates-title" class="certificates section-pad" id="certificates">
-<div class="section-index reveal">/ 03 — Certificates</div>
-<div class="certificates__heading">
-<div>
-<p class="kicker reveal">Credentials / Learning</p>
-<h2 class="display-title split-reveal" id="certificates-title">Proof of<br/>progress.</h2>
 </div>
-<p class="certificates__intro reveal">A growing collection of certifications that document the technical foundations I am building alongside my Computer Science studies.</p>
-</div>
-
-<div class="mzaCarousel reveal" id="mzaCarousel" aria-roledescription="carousel" aria-label="Certificates">
-  <div class="mzaCarousel-viewport" tabindex="0">
-    <div class="mzaCarousel-track">
-
-      <article class="mzaCarousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
-        <div class="mzaCard" style="--mzaCard-bg:url('assets/certificates/ai_for_beginners_cert.png');">
-          <header class="mzaCard-head mzaPar-1">
-            <p class="mzaCard-index">01 / 05</p>
-            <h3 class="mzaCard-title">AI for Beginners</h3>
-            <p class="mzaCard-kicker">HP LIFE · HP Foundation · 28 Aug 2026</p>
-          </header>
-          <p class="mzaCard-text mzaPar-2">Completed the HP LIFE AI for Beginners course, covering key AI concepts and applications, the role of data in AI, how businesses use the technology, and its ethical implications. Certificate serial: 5c7fffc5-f687-4c3e-ada2-093cbf3eaa3c.</p>
-          <footer class="mzaCard-actions mzaPar-3">
-            <a class="mzaBtn magnetic" href="assets/certificates/AI_for_Beginners.pdf" target="_blank" rel="noopener noreferrer">Open certificate <span>↗</span></a>
-          </footer>
-        </div>
-      </article>
-
-      <article class="mzaCarousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
-        <div class="mzaCard" style="--mzaCard-bg:url('assets/certificates/dsa_python_cert.png');">
-          <header class="mzaCard-head mzaPar-1">
-            <p class="mzaCard-index">02 / 05</p>
-            <h3 class="mzaCard-title">Data Structures &amp; Algorithms in Python</h3>
-            <p class="mzaCard-kicker">Simplilearn SkillUp · 28 Aug 2026</p>
-          </header>
-          <p class="mzaCard-text mzaPar-2">Completed the Data Structures &amp; Algorithms in Python course through Simplilearn SkillUp, strengthening practical foundations in algorithmic thinking and core data structures. Certificate code: 10659989.</p>
-          <footer class="mzaCard-actions mzaPar-3">
-            <a class="mzaBtn magnetic" href="assets/certificates/DSA_Python_Certificate.pdf" target="_blank" rel="noopener noreferrer">Open certificate <span>↗</span></a>
-          </footer>
-        </div>
-      </article>
-
-      <article class="mzaCarousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
-        <div class="mzaCard" style="--mzaCard-bg:url('assets/certificates/software_development_cert.png');">
-          <header class="mzaCard-head mzaPar-1">
-            <p class="mzaCard-index">03 / 05</p>
-            <h3 class="mzaCard-title">What is Software Development?</h3>
-            <p class="mzaCard-kicker">Simplilearn SkillUp · 28 Aug 2026</p>
-          </header>
-          <p class="mzaCard-text mzaPar-2">Completed the What is Software Development? course through Simplilearn SkillUp, reinforcing the concepts, processes, and foundations behind modern software development. Certificate code: 10660083.</p>
-          <footer class="mzaCard-actions mzaPar-3">
-            <a class="mzaBtn magnetic" href="assets/certificates/SoftwareDevelopment_Certificate.pdf" target="_blank" rel="noopener noreferrer">Open certificate <span>↗</span></a>
-          </footer>
-        </div>
-      </article>
-
-      <article class="mzaCarousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
-        <div class="mzaCard" style="--mzaCard-bg:url('assets/certificates/cybersecurity_cert.png');">
-          <header class="mzaCard-head mzaPar-1">
-            <p class="mzaCard-index">04 / 05</p>
-            <h3 class="mzaCard-title">Introduction to Cyber Security</h3>
-            <p class="mzaCard-kicker">Simplilearn SkillUp · 28 Aug 2026</p>
-          </header>
-          <p class="mzaCard-text mzaPar-2">Completed the Introduction to Cyber Security course through Simplilearn SkillUp, expanding foundational knowledge of security concepts and awareness in modern computing environments. Certificate code: 10660795.</p>
-          <footer class="mzaCard-actions mzaPar-3">
-            <a class="mzaBtn magnetic" href="assets/certificates/CyberSecurity_Certificate.pdf" target="_blank" rel="noopener noreferrer">Open certificate <span>↗</span></a>
-          </footer>
-        </div>
-      </article>
-
-      <article class="mzaCarousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
-        <div class="mzaCard" style="--mzaCard-bg:url('assets/certificates/ccna_cert.png');">
-          <header class="mzaCard-head mzaPar-1">
-            <p class="mzaCard-index">05 / 05</p>
-            <h3 class="mzaCard-title">CCNA: Introduction to Networks</h3>
-            <p class="mzaCard-kicker">Cisco Networking Academy · 26 Dec 2025</p>
-          </header>
-          <p class="mzaCard-text mzaPar-2">Successfully completed through the Cisco Networking Academy program, offered by the University of Science and Technology of Southern Philippines.</p>
-          <footer class="mzaCard-actions mzaPar-3">
-            <a class="mzaBtn magnetic" href="assets/certificates/ccna_pdf.pdf" target="_blank" rel="noopener noreferrer">Open certificate <span>↗</span></a>
-          </footer>
-        </div>
-      </article>
-
-    </div>
-  </div>
-
-  <div class="mzaCarousel-controls" aria-label="Controls">
-    <button class="mzaCarousel-prev" aria-label="Previous certificate" type="button">‹</button>
-    <button class="mzaCarousel-next" aria-label="Next certificate" type="button">›</button>
-  </div>
-
-  <div class="mzaCarousel-pagination" role="tablist" aria-label="Certificate navigation"></div>
-  <div class="mzaCarousel-progress" aria-hidden="true"><span class="mzaCarousel-progressBar"></span></div>
-</div>
-</section>
-<section class="experience section-pad" id="experience">
-<div class="section-index reveal">/ 04 — Process</div>
-<div class="experience__layout">
-<div class="experience__sticky">
-<p class="kicker reveal">How I build</p>
-<h2 class="display-title split-reveal">Clear logic.<br/>Clean systems.<br/>Intentional motion.</h2>
-<div aria-hidden="true" class="process-graphic">
-<svg viewbox="0 0 520 170">
-<path d="M14 134 C95 24 167 151 254 76 S405 33 506 96"></path>
-<circle cx="14" cy="134" r="5"></circle>
-<circle cx="254" cy="76" r="5"></circle>
-<circle cx="506" cy="96" r="5"></circle>
-</svg>
-<div><span>01 DEFINE</span><span>02 BUILD</span><span>03 REFINE</span></div>
-</div>
-</div>
-<div class="timeline">
-<article class="timeline__item reveal">
-<span>01</span>
-<div><p>DEFINE</p><h3>Understand the workflow</h3><small>People / records / edge cases</small></div>
-<p>I map what users actually need to accomplish, what information moves through the system, and where the current process creates friction.</p>
-</article>
-<article class="timeline__item reveal">
-<span>02</span>
-<div><p>DESIGN + BUILD</p><h3>Make complexity readable</h3><small>UI / data / interactions</small></div>
-<p>I translate the workflow into structured screens, clear states, reliable data handling, and interaction patterns that stay consistent across the product.</p>
-</article>
-<article class="timeline__item reveal">
-<span>03</span>
-<div><p>REFINE</p><h3>Polish the full experience</h3><small>Responsive / motion / deployment</small></div>
-<p>I refine spacing, hierarchy, transitions, responsiveness, and deployment details so the finished system feels deliberate—not merely functional.</p>
-</article>
+<div class="capability-grid">
+<article class="capability-card reveal"><span>01</span><h3>Front-end development</h3><p>Responsive interfaces, interaction systems, and performance-minded builds designed to work cleanly across desktop and mobile.</p><ul class="project-stack" aria-label="Tools"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive UI</li></ul></article>
+<article class="capability-card reveal"><span>02</span><h3>UI / UX design</h3><p>Clear user flows, visual systems, and component-driven interface design focused on making complex interactions easier to understand.</p><ul class="project-stack" aria-label="Tools"><li>User flows</li><li>Visual systems</li><li>Mobile UI</li><li>Interaction design</li></ul></article>
+<article class="capability-card reveal"><span>03</span><h3>Information systems</h3><p>Practical systems for records, workflows, internal operations, databases, reporting, and everyday organizational processes.</p><ul class="project-stack" aria-label="Tools"><li>Supabase</li><li>PostgreSQL</li><li>Databases</li><li>Workflow systems</li></ul></article>
+<article class="capability-card reveal"><span>04</span><h3>Motion &amp; prototyping</h3><p>Sequence-driven animation, interaction studies, scroll behavior, and polished prototypes that give interfaces a stronger sense of response.</p><ul class="project-stack" aria-label="Tools"><li>GSAP</li><li>Anime.js</li><li>Scroll motion</li><li>Prototyping</li></ul></article>
 </div>
 </div>
 </section>
-<section class="principle">
+<section aria-labelledby="process-title" class="principle" id="experience">
 <div aria-hidden="true" class="principle__bg"></div>
-<p class="section-index reveal">/ 05 — Principles</p>
+<p class="section-index reveal">/ 04 — Process</p>
 <div class="principle__layout">
 <div class="principle__lead">
-<p class="kicker reveal">How I want to grow and build</p>
-<blockquote class="principle__quote">
+<h2 class="principle__quote" id="process-title">
 <span class="quote-line"><span>Understand first.</span></span>
 <span class="quote-line"><span>Build clearly.</span></span>
 <span class="quote-line quote-line--accent"><span>Keep learning.</span></span>
-</blockquote>
-<p class="principle__note reveal">I want the systems I build to be understandable, useful, and dependable—while staying open enough to keep learning better ways to solve the problem.</p>
+</h2>
+<p class="principle__note reveal">I want the systems I build to be understandable, useful, and dependable—while staying open to better ways to solve the problem.</p>
 </div>
 <div class="principle__grid">
-<div aria-hidden="true" class="principle-kinetic reveal">
-<div class="principle-kinetic__top"><span>MOTION / SIGNAL FIELD</span><span class="principle-kinetic__live"><i></i> LIVE</span></div>
-<div class="principle-kinetic__canvas">
-<div class="principle-kinetic__dots" data-columns="9" data-rows="7"></div>
-<svg class="principle-kinetic__path" preserveaspectratio="none" viewbox="0 0 640 330">
-<path d="M-40 250 C80 250 90 90 215 128 S360 290 470 180 S570 75 690 120"></path>
-</svg>
-<div class="principle-kinetic__core"><i></i><span>ITERATE</span><small>STATE / 03</small></div>
-<span class="principle-kinetic__chip principle-kinetic__chip--a">01 / UNDERSTAND</span>
-<span class="principle-kinetic__chip principle-kinetic__chip--b">02 / BUILD</span>
-<span class="principle-kinetic__chip principle-kinetic__chip--c">04 / LEARN</span>
-</div>
-<div class="principle-kinetic__bottom"><span>INPUT → LOGIC → ITERATION → OUTPUT</span><span>63 NODES</span></div>
-</div>
-<article class="principle-card reveal"><span>01</span><h3>Clarity over cleverness.</h3><p>I would rather make a workflow easy to understand than make the code or interface look complicated for its own sake.</p></article>
-<article class="principle-card reveal"><span>02</span><h3>Learn the problem first.</h3><p>Before choosing tools, I try to understand the people, records, rules, and edge cases the system actually needs to support.</p></article>
-<article class="principle-card reveal"><span>03</span><h3>Build for real use.</h3><p>A project matters more to me when it can survive day-to-day use: clear states, reliable data, practical controls, and maintainable structure.</p></article>
-<article class="principle-card reveal"><span>04</span><h3>Stay adaptable.</h3><p>I am still growing as a computer science student, so I value new algorithms, unfamiliar technologies, new responsibilities, and roles that push me forward.</p></article>
+<article class="principle-card reveal"><span>01</span><h3>Understand the problem first.</h3><p>Before choosing tools, I map the people, records, rules, and edge cases the system needs to support, and where the current process creates friction.</p></article>
+<article class="principle-card reveal"><span>02</span><h3>Clarity over cleverness.</h3><p>I turn the workflow into structured screens, clear states, and reliable data handling. I would rather make it easy to understand than make it look complicated for its own sake.</p></article>
+<article class="principle-card reveal"><span>03</span><h3>Build for real use.</h3><p>A project matters more to me when it survives day-to-day use, so I refine spacing, responsiveness, and deployment details until it feels deliberate, not merely functional.</p></article>
+<article class="principle-card reveal"><span>04</span><h3>Stay adaptable.</h3><p>I value new algorithms, unfamiliar technologies, new responsibilities, and roles that push me forward.</p></article>
 </div>
 </div>
 </section>
 <section class="contact section-pad" id="contact">
 <div aria-hidden="true" class="contact__orb"></div>
-<div class="section-index reveal">/ 06 — Contact</div>
+<div class="section-index reveal">/ 05 — Contact</div>
 <div class="contact__main">
-<p class="kicker reveal">Based in Mindanao · Available to connect</p>
 <h2 class="contact__title split-reveal">LET’S BUILD<br/><em>SOMETHING</em><br/>USEFUL.</h2>
+<p class="contact__note reveal">For projects, opportunities, collaboration, or a conversation about what I’m building. Based in Mindanao, Philippines.</p>
 <div class="contact-actions reveal">
-<button class="contact__cta magnetic copy-trigger" data-copy="kylebenedict25@gmail.com" data-copy-label="Email" type="button">
+<a class="contact__cta magnetic copy-trigger" href="mailto:kylebenedict25@gmail.com" aria-label="Email kylebenedict25@gmail.com" data-copy="kylebenedict25@gmail.com" data-copy-label="Email">
 <span><small>EMAIL</small>kylebenedict25@gmail.com</span>
-<span class="contact-copy-state copy-state">COPY</span>
-</button>
-<button class="contact__cta magnetic copy-trigger" data-copy="+63 945 980 8903" data-copy-label="Phone" type="button">
+<span class="contact-copy-state copy-state">WRITE</span>
+</a>
+<a class="contact__cta magnetic copy-trigger" href="tel:+639459808903" aria-label="Call +63 945 980 8903" data-copy="+63 945 980 8903" data-copy-label="Phone">
 <span><small>PHONE</small>+63 945 980 8903</span>
-<span class="contact-copy-state copy-state">COPY</span>
-</button>
+<span class="contact-copy-state copy-state">CALL</span>
+</a>
 </div>
 <div class="contact-socials reveal" aria-label="Social profiles">
   <span class="contact-socials__label">SOCIAL</span>
@@ -1338,7 +1118,7 @@
   </div>
 </div>
 </div>
-<div class="commend-wrap reveal">
+<div class="commend-wrap reveal" hidden>
   <p class="commend-label">LIKE WHAT YOU SEE?</p>
 
   <button
@@ -1370,7 +1150,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
